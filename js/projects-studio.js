@@ -8,13 +8,15 @@
   const syncMotion = () => {
     page.classList.toggle('effects-paused', paused || reduced.matches);
     motion.setAttribute('aria-pressed', String(paused || reduced.matches));
-    motion.textContent = paused || reduced.matches ? 'Effects paused' : 'Pause effects';
+    motion.hidden = reduced.matches;
+    motion.textContent = paused ? 'Resume effects' : 'Pause effects';
     if (paused || reduced.matches) activeAnimation?.cancel();
   };
-  motion.hidden = false;
+  if (motion) {
   motion.addEventListener('click', () => { paused = !paused; syncMotion(); });
   reduced.addEventListener('change', () => { paused = reduced.matches; syncMotion(); });
   syncMotion();
+  }
   document.addEventListener('visibilitychange', () => page.classList.toggle('page-backgrounded', document.hidden));
   const animate = element => {
     activeAnimation?.cancel();
@@ -24,6 +26,7 @@
     );
   };
   const selector = document.querySelector('.project-selector');
+  if (selector) {
   const projectButtons = [...selector.querySelectorAll('button')];
   const panels = [...document.querySelectorAll('.project-panel')];
   const selectProject = id => {
@@ -34,6 +37,7 @@
   selector.hidden = false;
   panels.forEach((panel, index) => { panel.hidden = index !== 0; });
   projectButtons.forEach(button => button.addEventListener('click', () => selectProject(button.dataset.project)));
+  }
   const steps = [
     ['START WITH YOUR STORY', 'Build your profile.', 'Bring your background and goals together in one place.'],
     ['FIND YOUR DIRECTION', 'Explore your pathway.', 'Turn a complex process into a clearer sequence of next steps.'],
@@ -47,8 +51,8 @@
     animate(document.querySelector('.roadmap-detail'));
   }));
   const digitsNode = document.getElementById('pi-digits');
-  const digits = digitsNode.textContent;
-  document.getElementById('pi-form').addEventListener('submit', event => {
+  const digits = digitsNode?.textContent;
+  document.getElementById('pi-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const query = document.getElementById('pi-query').value;
     if (!/^\d{1,8}$/.test(query)) return;
@@ -74,7 +78,7 @@
       ? `${positions.length} ${positions.length === 1 ? 'match' : 'matches'} · ${positions.length === 1 ? 'position' : 'positions'} ${positions.join(', ')}`
       : 'No match in this 100-digit sample. Try 159 or 264.';
   });
-  document.getElementById('tool-filter').addEventListener('change', event => {
+  document.getElementById('tool-filter')?.addEventListener('change', event => {
     let count = 0;
     document.querySelectorAll('[data-category]').forEach(record => {
       record.hidden = event.target.value !== 'all' && record.dataset.category !== event.target.value;

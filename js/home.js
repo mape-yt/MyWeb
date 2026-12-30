@@ -25,6 +25,7 @@
   const sculpture = stage.closest('.sculpture');
   const caption = document.querySelector('#sculpture-description');
   const descriptions = {
+    knot: 'A single continuous curve, woven through three dimensions.',
     sphere: 'A world of possibilities. Built from connected points.',
     orbit: 'Different paths. One shared direction.',
     wave: 'Small experiments. A ripple of new ideas.'
@@ -32,6 +33,11 @@
   const golden = Math.PI * (3 - Math.sqrt(5));
   function coordinates(index, count, type) {
     const t = index / count;
+    if (type === 'knot') {
+      const a = t * Math.PI * 2;
+      const r = .68 + .27 * Math.cos(3 * a);
+      return [r * Math.cos(2 * a), r * Math.sin(2 * a), .42 * Math.sin(3 * a)];
+    }
     if (type === 'orbit') {
       const u = t * Math.PI * 2;
       const v = index * golden;
@@ -82,11 +88,11 @@
     ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
     // Fixed neighbor count keeps connection cost linear on smaller devices.
     projected.forEach((p, i) => {
-      for (const offset of [1, 5, 8]) {
+      for (const offset of shape === 'sphere' ? [8,13,21] : [1,5,8]) {
         const q = projected[(i + offset) % projected.length];
         const distance = Math.hypot(p.x - q.x, p.y - q.y);
         if (distance > scale * .52) continue;
-        const opacity = Math.max(.025, (1 - distance / (scale * .52)) * .23 * (1 + (p.z + 1) * .35));
+        const opacity = Math.max(.025, (1 - distance / (scale * .52)) * .36 * (1 + (p.z + 1) * .35));
         ctx.strokeStyle = `rgba(128,172,255,${opacity})`;
         ctx.lineWidth = .75;
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
@@ -94,7 +100,7 @@
     });
     projected.sort((a, b) => a.z - b.z).forEach(p => {
       const depth = (p.z + 1.2) / 2.4;
-      ctx.fillStyle = `rgba(157,194,255,${.25 + depth * .75})`;
+      ctx.fillStyle = `rgba(155,218,255,${.25 + depth * .75})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, .7 + depth * 1.65, 0, Math.PI * 2); ctx.fill();
       if (depth > .88) {
         ctx.fillStyle = '#8db8ff10'; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();

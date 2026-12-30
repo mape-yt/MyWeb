@@ -34,16 +34,16 @@
          INTEREST PAGE STYLES
     ========================================== -->
 
-    <link
-        rel="stylesheet"
-        href="../css/pages/interests.css"
-    >
+
 
 <link rel="stylesheet" href="../css/theme.css?v=20261118">
+<link rel="icon" href="../mark.svg">
+    <link rel="stylesheet" href="../css/portfolio.css">
+    <script src="../js/portfolio.js" defer></script>
 </head>
 
 
-<body>
+<body class="detail topic">
 
 
     <!-- =========================================
@@ -60,123 +60,23 @@
 
 
     <main id="main-content">
+    <section class="topic-hero">
+      <div class="wrap topic-grid">
+        <div>
+          <a class="backlink" href="../index.html#interests">← All interests</a>
+          <h1>Computer Science<span>.</span></h1>
+          <p>Programming, problem solving, and turning ideas into software that actually works.</p>
+        </div>
+        <figure class="experiment" data-art="computer-science">
+          <figcaption>Sort a sequence</figcaption>
+          <svg viewBox="0 0 480 280" role="img" aria-label="Sort a sequence"></svg>
+          <label for="parameter">Sorting passes <output for="parameter"></output></label>
+          <input type="range" min="0" max="23" value="7" id="parameter" step="1">
+          <p>Each pass moves the largest remaining value to the right.</p>
+        </figure>
+      </div>
+    </section>
 
-
-        <!-- =========================================
-             INTEREST HERO
-        ========================================== -->
-
-        <section class="interest-page-hero">
-
-            <div class="interest-hero-background">
-
-                <div class="interest-hero-grid"></div>
-
-                <div class="interest-hero-glow"></div>
-
-
-                <div class="interest-hero-orbit">
-
-                    <div
-                        class="interest-orbit-ring interest-orbit-ring-one"
-                    ></div>
-
-                    <div
-                        class="interest-orbit-ring interest-orbit-ring-two"
-                    ></div>
-
-                    <div
-                        class="interest-orbit-ring interest-orbit-ring-three"
-                    ></div>
-
-
-                    <div
-                        class="interest-orbit-dot interest-orbit-dot-one"
-                    ></div>
-
-                    <div
-                        class="interest-orbit-dot interest-orbit-dot-two"
-                    ></div>
-
-                </div>
-
-            </div>
-
-
-            <div class="section-container">
-
-                <div class="interest-hero-content">
-
-                    <div class="interest-page-number">
-                        01
-                    </div>
-
-
-                    <span class="interest-page-label">
-                        WHAT DRIVES ME
-                    </span>
-
-
-                    <div class="interest-page-icon">
-                        💻
-                    </div>
-
-
-                    <h1>
-
-                        Computer
-
-                        <br>
-
-                        <span>
-                            Science.
-                        </span>
-
-                    </h1>
-
-
-                    <p class="interest-hero-description">
-
-                        Programming, problem solving, and turning
-                        ideas into software that actually works.
-
-                    </p>
-
-
-                    <div class="interest-hero-meta">
-
-                        <span>
-                            BUILD
-                        </span>
-
-                        <span>
-                            PROGRAMMING
-                        </span>
-
-                        <span>
-                            PROBLEM SOLVING
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="interest-scroll-indicator">
-
-                    <span>
-                        SCROLL TO EXPLORE
-                    </span>
-
-                    <div class="interest-scroll-line">
-                        <span></span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
 
 
 
@@ -697,9 +597,12 @@
              FOOTER / CONTINUE EXPLORING
         ========================================== -->
 
-        <footer class="site-footer"><div class="wrap"><p>© 2026 Seungyun Lim · Built with curiosity.</p><nav aria-label="Footer navigation"><a href="../about.html">About</a><a href="https://github.com/mape-yt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#main-content">Back to top</a></nav></div></footer>
 
-    </main>
+
+
+    <nav class="wrap onward" aria-label="Next interest"><a href="ai-ml.html">Next interest <strong>AI &amp; Machine Learning →</strong></a></nav>
+  </main>
+    <footer class="site-footer"><div class="wrap"><p>© 2026 Seungyun Lim · Built with curiosity.</p><nav aria-label="Footer navigation"><a href="../about.html">About</a><a href="https://github.com/mape-yt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#main-content">Back to top</a></nav></div></footer>
 
 
 <script src="../js/site.js?v=20261118" defer></script>

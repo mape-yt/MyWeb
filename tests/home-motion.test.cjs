@@ -22,7 +22,7 @@ function environment({ reduced = false, canvasSupported = true } = {}) {
   stage.closest = () => sculpture;
   const context = new Proxy({}, { get: (_, key) => key === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {} });
   const canvas = { parentElement: stage, getContext: () => canvasSupported ? context : null };
-  const buttons = ['sphere', 'orbit', 'wave'].map(shape => Object.assign(element(), { dataset: { shape } }));
+  const buttons = ['sphere', 'orbit', 'wave', 'knot'].map(shape => Object.assign(element(), { dataset: { shape } }));
   const elements = { '.home-page': page, '#sculpture-canvas': canvas, '.motion-toggle': toggle, '#sculpture-description': caption, '.reading-progress': progress };
   const document = { ...element(), hidden: false, documentElement: { scrollHeight: 3000 },
     querySelector: selector => elements[selector],
@@ -52,6 +52,9 @@ test('reduced motion starts static, with usable shape controls and capped pixel 
   app.buttons[2].listeners.click();
   assert.equal(app.buttons[2].attrs['aria-pressed'], 'true');
   assert.match(app.caption.textContent, /ripple/);
+  app.buttons[3].listeners.click();
+  assert.equal(app.buttons[2].attrs['aria-pressed'], 'false');
+  assert.match(app.caption.textContent, /continuous curve/);
   assert.equal(app.frames.size, 0);
 });
 

@@ -10,14 +10,9 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <meta
-        name="description"
-        content="Robot Tool Database — project page coming soon."
-    >
+    <meta name="description" content="Robot Tool Database interactive sample by Seungyun Lim.">
 
-    <title>
-        Robot Tool Database | Seungyun Lim
-    </title>
+    <title>Robot Tool Database | Seungyun Lim</title>
 
     <link
         rel="stylesheet"
@@ -29,243 +24,17 @@
         href="../css/project-pages.css"
     >
 
-    <style>
 
-        .coming-soon-page {
-
-            min-height: calc(100vh - 72px);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 100px 20px;
-
-            background:
-                radial-gradient(
-                    circle at 20% 20%,
-                    rgba(6, 182, 212, 0.10),
-                    transparent 35%
-                ),
-                #ffffff;
-
-            text-align: center;
-
-        }
-
-
-        .coming-soon-content {
-
-            max-width: 700px;
-
-        }
-
-
-        .coming-soon-label {
-
-            display: inline-block;
-
-            margin-bottom: 25px;
-
-            font-size: 0.7rem;
-
-            font-weight: 800;
-
-            letter-spacing: 2.5px;
-
-            color: var(--cyan);
-
-        }
-
-
-        .coming-soon-content h1 {
-
-            margin: 0 0 25px;
-
-            font-size:
-                clamp(
-                    3.5rem,
-                    9vw,
-                    6.5rem
-                );
-
-            line-height: 0.9;
-
-            letter-spacing: -5px;
-
-            color: var(--navy);
-
-        }
-
-
-        .coming-soon-content h1 span {
-
-            color: var(--cyan);
-
-        }
-
-
-        .coming-soon-content p {
-
-            max-width: 550px;
-
-            margin: 0 auto 35px;
-
-            font-size: 1.05rem;
-
-            line-height: 1.8;
-
-            color: var(--text-secondary);
-
-        }
-
-
-        .coming-soon-project {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            padding: 10px 16px;
-
-            border: 1px solid var(--border);
-
-            border-radius: 999px;
-
-            background: var(--background-soft);
-
-            font-size: 0.75rem;
-
-            font-weight: 700;
-
-            color: var(--navy);
-
-        }
-
-
-        .coming-soon-dot {
-
-            width: 7px;
-
-            height: 7px;
-
-            border-radius: 50%;
-
-            background: var(--cyan);
-
-            box-shadow:
-                0 0 12px
-                rgba(6, 182, 212, 0.5);
-
-            animation:
-                pulse 1.8s ease-in-out infinite;
-
-        }
-
-
-        .coming-soon-back {
-
-            display: inline-block;
-
-            margin-top: 40px;
-
-            font-size: 0.8rem;
-
-            font-weight: 700;
-
-            color: var(--text-secondary);
-
-            text-decoration: none;
-
-            transition:
-                color 0.2s ease,
-                transform 0.2s ease;
-
-        }
-
-
-        .coming-soon-back:hover {
-
-            color: var(--cyan);
-
-            transform:
-                translateX(-4px);
-
-        }
-
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-
-                transform: scale(1);
-
-                opacity: 0.6;
-
-            }
-
-            50% {
-
-                transform: scale(1.5);
-
-                opacity: 1;
-
-            }
-
-        }
-
-
-        @media (max-width: 650px) {
-
-            .coming-soon-page {
-
-                min-height:
-                    calc(100vh - 65px);
-
-                padding:
-                    80px 20px;
-
-            }
-
-
-            .coming-soon-content h1 {
-
-                letter-spacing: -3px;
-
-            }
-
-
-            .coming-soon-content p {
-
-                font-size: 0.95rem;
-
-            }
-
-        }
-
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .coming-soon-dot {
-
-                animation: none;
-
-            }
-
-        }
-
-    </style>
 
 <link rel="stylesheet" href="../css/theme.css?v=20261118">
+<link rel="stylesheet" href="../css/projects-studio.css?v=2">
+<link rel="icon" href="../mark.svg">
+    <link rel="stylesheet" href="../css/portfolio.css">
+    <script src="../js/portfolio.js" defer></script>
 </head>
 
 
-<body>
+<body class="projects-page">
 
 
     <!-- =========================================
@@ -286,58 +55,15 @@
     ========================================== -->
 
     <main id="main-content">
-
-        <section class="coming-soon-page">
-
-            <div class="coming-soon-content">
-
-                <span class="coming-soon-label">
-                    PROJECT PAGE
-                </span>
-
-
-                <h1>
-                    Coming
-                    <br>
-                    <span>soon.</span>
-                </h1>
-
-
-                <p>
-                    I'm still putting together the full story
-                    behind the Robot Tool Database. Check back
-                    soon to explore the project, how it works,
-                    and what I learned while building it.
-                </p>
-
-
-                <div class="coming-soon-project">
-
-                    <span class="coming-soon-dot"></span>
-
-                    Robot Tool Database
-
-                </div>
-
-
-                <br>
-
-
-                <a
-                    href="../index.html"
-                    class="coming-soon-back"
-                >
-                    ← Return to home
-                </a>
-
-            </div>
-
-        </section>
-
+    <section class="wrap standalone"><article class="project-panel" id="robot">
+                        <div class="project-copy"><span class="project-status">Interactive sample</span><h1>Robot Tool<br>Database</h1><p class="project-lead">Making information easier to work with.</p><p>A database-driven application for organizing and managing robotic tool information. This sample explorer shows how a structured collection can be filtered.</p><div class="stack"><span>Node.js</span><span>Express</span><span>SQLite</span></div><a class="action outline" href="../projects.html#project-studio">All projects</a><p class="availability">Illustrative records, not the project’s live database.</p></div>
+                        <div class="demo-window"><div class="window-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>TOOL DATABASE / EXPLORER</span><span class="demo-label">Sample</span></div><div class="studio-demo-body"><span class="eyebrow">Organize. Filter. Find.</span><h4>Structure brings clarity.</h4><label for="tool-filter">Filter sample tools</label><select id="tool-filter"><option value="all">All categories</option><option value="handling">Handling</option><option value="sensing">Sensing</option><option value="assembly">Assembly</option></select><div class="tool-records"><div data-category="handling"><span class="tool-glyph" aria-hidden="true">⟷</span><span>Parallel gripper<small>Handling · Sample record</small></span><span class="record-dot"></span></div><div data-category="sensing"><span class="tool-glyph" aria-hidden="true">◎</span><span>Vision sensor<small>Sensing · Sample record</small></span><span class="record-dot"></span></div><div data-category="assembly"><span class="tool-glyph" aria-hidden="true">⊕</span><span>Precision driver<small>Assembly · Sample record</small></span><span class="record-dot"></span></div></div><p class="demo-result" id="tool-result" role="status">3 sample tools shown</p><small class="sample-note">A browser-only concept of the collection interface.</small></div></div>
+                    </article></section>
     </main><footer class="site-footer"><div class="wrap"><p>© 2026 Seungyun Lim · Built with curiosity.</p><nav aria-label="Footer navigation"><a href="../about.html">About</a><a href="https://github.com/mape-yt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#main-content">Back to top</a></nav></div></footer>
 
 
 <script src="../js/site.js?v=20261118" defer></script>
+<script src="../js/projects-studio.js?v=2" defer></script>
 </body>
 
 </html>

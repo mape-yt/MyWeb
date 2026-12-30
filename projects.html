@@ -9,8 +9,11 @@
         <meta name="description" content="Explore Seungyun Lim&#x27;s software projects: MaplePath, FindInPI, and Robot Tool Database.">
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="css/theme.css?v=20261118">
-        <link rel="stylesheet" href="css/projects-studio.css?v=1">
-    </head>
+        <link rel="stylesheet" href="css/projects-studio.css?v=2">
+    <link rel="icon" href="mark.svg">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <script src="js/portfolio.js" defer></script>
+</head>
     <body class="projects-page">
         <a class="skip-link" href="#main-content">
             Skip to content
@@ -49,7 +52,12 @@
             <section class="studio-hero">
                 <div class="wrap hero-layout">
                     <div class="hero-copy"><span class="eyebrow">The project studio</span><h1>Curiosity.<br>Code.<br><em>Possibility.</em></h1><p>Ideas are the starting point. Building them is where things get interesting. Explore the projects I’m bringing to life, one experiment at a time.</p><a class="action" href="#project-studio">Explore the builds</a></div>
-                    <div class="studio-blueprint" aria-hidden="true"><div class="studio-blueprint-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="build-core"><span>&lt;/&gt;</span><small>IDEA → IMPLEMENTATION</small></div><span class="studio-blueprint-label label-web">Web interfaces</span><span class="studio-blueprint-label label-data">Data &amp; discovery</span><span class="studio-blueprint-label label-systems">Connected systems</span><div class="studio-blueprint-caption"><span class="signal"></span> Always a work in progress.</div></div>
+                    <figure class="experiment layer-art" data-art="layers">
+                      <figcaption>Inside a web application</figcaption>
+                      <svg viewBox="0 0 480 280" role="img" aria-label="Three stacked layers of a web application"></svg>
+                      <label for="parameter">Layer spacing <output for="parameter"></output></label>
+                      <input id="parameter" type="range" min="0" max="100" value="75">
+                    </figure>
                 </div>
                 <div class="wrap hero-baseline"><span>Independent projects. Constant learning.</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause effects</button></div>
             </section>
@@ -66,11 +74,11 @@
                         <div class="demo-window"><div class="window-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>MAPLEPATH / ROADMAP</span><span class="demo-label">Concept</span></div><div class="studio-demo-body"><span class="eyebrow">Your next chapter</span><h4>A journey, made clearer.</h4><p>Select a step to explore the interface concept.</p><div class="roadmap-controls"><button type="button" data-step="0" aria-pressed="true"><span>01</span>Profile</button><button type="button" data-step="1" aria-pressed="false"><span>02</span>Pathway</button><button type="button" data-step="2" aria-pressed="false"><span>03</span>Progress</button></div><div class="roadmap-detail" aria-live="polite"><span class="detail-kicker" id="step-kicker">START WITH YOUR STORY</span><h5 id="step-title">Build your profile.</h5><p id="step-copy">Bring your background and goals together in one place.</p><div class="roadmap-progress" aria-hidden="true"><span></span></div></div><small class="sample-note">Illustrative interface only. No personal information is collected.</small></div></div>
                     </article>
                     <article class="project-panel" id="findinpi">
-                        <div class="project-copy"><span class="project-status">Project notes coming soon</span><h3>FindInPI</h3><p class="project-lead">A small number. Millions of possibilities.</p><p>A number-search experiment exploring where a sequence appears in the digits of π. Try a miniature version here using the first 100 decimal digits.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="action outline" href="projects/findinpi.html">View project status</a><p class="availability">This page’s sample is limited to 100 decimal digits.</p></div>
+                        <div class="project-copy"><span class="project-status">Interactive sample</span><h3>FindInPI</h3><p class="project-lead">A small number. Millions of possibilities.</p><p>A number-search experiment exploring where a sequence appears in the digits of π. Try a miniature version here using the first 100 decimal digits.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="action outline" href="projects/findinpi.html">Open sample</a><p class="availability">This page’s sample is limited to 100 decimal digits.</p></div>
                         <div class="demo-window"><div class="window-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>FINDINPI / SEQUENCE SEARCH</span><span class="demo-label">Try it</span></div><div class="studio-demo-body"><span class="eyebrow">Find your sequence</span><h4>Hidden in plain digits.</h4><form id="pi-form"><label for="pi-query">Enter 1–8 digits</label><div class="search-row"><input id="pi-query" type="text" inputmode="numeric" pattern="[0-9]{1,8}" maxlength="8" value="159" required autocomplete="off"><button type="submit">Find</button></div></form><div class="pi-digits" aria-label="First 100 decimal digits of pi"><span class="pi-prefix">3.</span><span id="pi-digits">1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679</span></div><p class="demo-result" id="pi-result" role="status">Search the digits to discover a match.</p><small class="sample-note">Positions count from the first digit after the decimal point.</small></div></div>
                     </article>
                     <article class="project-panel" id="robot">
-                        <div class="project-copy"><span class="project-status">Project notes coming soon</span><h3>Robot Tool<br>Database</h3><p class="project-lead">Making information easier to work with.</p><p>A database-driven application for organizing and managing robotic tool information. This sample explorer shows how a structured collection can be filtered.</p><div class="stack"><span>Node.js</span><span>Express</span><span>SQLite</span></div><a class="action outline" href="projects/robot-tool-database.html">View project status</a><p class="availability">Illustrative records, not the project’s live database.</p></div>
+                        <div class="project-copy"><span class="project-status">Interactive sample</span><h3>Robot Tool<br>Database</h3><p class="project-lead">Making information easier to work with.</p><p>A database-driven application for organizing and managing robotic tool information. This sample explorer shows how a structured collection can be filtered.</p><div class="stack"><span>Node.js</span><span>Express</span><span>SQLite</span></div><a class="action outline" href="projects/robot-tool-database.html">Open sample</a><p class="availability">Illustrative records, not the project’s live database.</p></div>
                         <div class="demo-window"><div class="window-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>TOOL DATABASE / EXPLORER</span><span class="demo-label">Sample</span></div><div class="studio-demo-body"><span class="eyebrow">Organize. Filter. Find.</span><h4>Structure brings clarity.</h4><label for="tool-filter">Filter sample tools</label><select id="tool-filter"><option value="all">All categories</option><option value="handling">Handling</option><option value="sensing">Sensing</option><option value="assembly">Assembly</option></select><div class="tool-records"><div data-category="handling"><span class="tool-glyph" aria-hidden="true">⟷</span><span>Parallel gripper<small>Handling · Sample record</small></span><span class="record-dot"></span></div><div data-category="sensing"><span class="tool-glyph" aria-hidden="true">◎</span><span>Vision sensor<small>Sensing · Sample record</small></span><span class="record-dot"></span></div><div data-category="assembly"><span class="tool-glyph" aria-hidden="true">⊕</span><span>Precision driver<small>Assembly · Sample record</small></span><span class="record-dot"></span></div></div><p class="demo-result" id="tool-result" role="status">3 sample tools shown</p><small class="sample-note">A browser-only concept of the collection interface.</small></div></div>
                     </article>
                     <noscript><p class="no-script">All projects are shown below each other. Enable JavaScript to try the interactive previews.</p></noscript>
@@ -99,6 +107,6 @@
         </footer>
         <script src="js/site.js?v=20261118" defer>
         </script>
-        <script src="js/projects-studio.js?v=1" defer></script>
+        <script src="js/projects-studio.js?v=2" defer></script>
     </body>
 </html>

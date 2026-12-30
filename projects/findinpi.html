@@ -10,14 +10,9 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <meta
-        name="description"
-        content="FindInPI — project page coming soon."
-    >
+    <meta name="description" content="FindInPI interactive sample by Seungyun Lim.">
 
-    <title>
-        FindInPI | Seungyun Lim
-    </title>
+    <title>FindInPI | Seungyun Lim</title>
 
     <link
         rel="stylesheet"
@@ -29,243 +24,17 @@
         href="../css/project-pages.css"
     >
 
-    <style>
 
-        .coming-soon-page {
-
-            min-height: calc(100vh - 72px);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 100px 20px;
-
-            background:
-                radial-gradient(
-                    circle at 80% 20%,
-                    rgba(37, 99, 235, 0.10),
-                    transparent 35%
-                ),
-                #ffffff;
-
-            text-align: center;
-
-        }
-
-
-        .coming-soon-content {
-
-            max-width: 700px;
-
-        }
-
-
-        .coming-soon-label {
-
-            display: inline-block;
-
-            margin-bottom: 25px;
-
-            font-size: 0.7rem;
-
-            font-weight: 800;
-
-            letter-spacing: 2.5px;
-
-            color: var(--primary);
-
-        }
-
-
-        .coming-soon-content h1 {
-
-            margin: 0 0 25px;
-
-            font-size:
-                clamp(
-                    4rem,
-                    10vw,
-                    7rem
-                );
-
-            line-height: 0.9;
-
-            letter-spacing: -5px;
-
-            color: var(--navy);
-
-        }
-
-
-        .coming-soon-content h1 span {
-
-            color: var(--primary);
-
-        }
-
-
-        .coming-soon-content p {
-
-            max-width: 550px;
-
-            margin: 0 auto 35px;
-
-            font-size: 1.05rem;
-
-            line-height: 1.8;
-
-            color: var(--text-secondary);
-
-        }
-
-
-        .coming-soon-project {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            padding: 10px 16px;
-
-            border: 1px solid var(--border);
-
-            border-radius: 999px;
-
-            background: var(--background-soft);
-
-            font-size: 0.75rem;
-
-            font-weight: 700;
-
-            color: var(--navy);
-
-        }
-
-
-        .coming-soon-dot {
-
-            width: 7px;
-
-            height: 7px;
-
-            border-radius: 50%;
-
-            background: var(--primary);
-
-            box-shadow:
-                0 0 12px
-                rgba(37, 99, 235, 0.5);
-
-            animation:
-                pulse 1.8s ease-in-out infinite;
-
-        }
-
-
-        .coming-soon-back {
-
-            display: inline-block;
-
-            margin-top: 40px;
-
-            font-size: 0.8rem;
-
-            font-weight: 700;
-
-            color: var(--text-secondary);
-
-            text-decoration: none;
-
-            transition:
-                color 0.2s ease,
-                transform 0.2s ease;
-
-        }
-
-
-        .coming-soon-back:hover {
-
-            color: var(--primary);
-
-            transform:
-                translateX(-4px);
-
-        }
-
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-
-                transform: scale(1);
-
-                opacity: 0.6;
-
-            }
-
-            50% {
-
-                transform: scale(1.5);
-
-                opacity: 1;
-
-            }
-
-        }
-
-
-        @media (max-width: 650px) {
-
-            .coming-soon-page {
-
-                min-height:
-                    calc(100vh - 65px);
-
-                padding:
-                    80px 20px;
-
-            }
-
-
-            .coming-soon-content h1 {
-
-                letter-spacing: -3px;
-
-            }
-
-
-            .coming-soon-content p {
-
-                font-size: 0.95rem;
-
-            }
-
-        }
-
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .coming-soon-dot {
-
-                animation: none;
-
-            }
-
-        }
-
-    </style>
 
 <link rel="stylesheet" href="../css/theme.css?v=20261118">
+<link rel="stylesheet" href="../css/projects-studio.css?v=2">
+<link rel="icon" href="../mark.svg">
+    <link rel="stylesheet" href="../css/portfolio.css">
+    <script src="../js/portfolio.js" defer></script>
 </head>
 
 
-<body>
+<body class="projects-page">
 
 
     <!-- =========================================
@@ -286,58 +55,15 @@
     ========================================== -->
 
     <main id="main-content">
-
-        <section class="coming-soon-page">
-
-            <div class="coming-soon-content">
-
-                <span class="coming-soon-label">
-                    PROJECT PAGE
-                </span>
-
-
-                <h1>
-                    Coming
-                    <br>
-                    <span>soon.</span>
-                </h1>
-
-
-                <p>
-                    I'm still putting together the full story
-                    behind FindInPI. Check back soon to explore
-                    how the project works, what I learned, and
-                    what I'm building next.
-                </p>
-
-
-                <div class="coming-soon-project">
-
-                    <span class="coming-soon-dot"></span>
-
-                    FindInPI
-
-                </div>
-
-
-                <br>
-
-
-                <a
-                    href="../index.html"
-                    class="coming-soon-back"
-                >
-                    ← Return to home
-                </a>
-
-            </div>
-
-        </section>
-
+    <section class="wrap standalone"><article class="project-panel" id="findinpi">
+                        <div class="project-copy"><span class="project-status">Interactive sample</span><h1>FindInPI</h1><p class="project-lead">A small number. Millions of possibilities.</p><p>A number-search experiment exploring where a sequence appears in the digits of π. Try a miniature version here using the first 100 decimal digits.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="action outline" href="../projects.html#project-studio">All projects</a><p class="availability">This page’s sample is limited to 100 decimal digits.</p></div>
+                        <div class="demo-window"><div class="window-bar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>FINDINPI / SEQUENCE SEARCH</span><span class="demo-label">Try it</span></div><div class="studio-demo-body"><span class="eyebrow">Find your sequence</span><h4>Hidden in plain digits.</h4><form id="pi-form"><label for="pi-query">Enter 1–8 digits</label><div class="search-row"><input id="pi-query" type="text" inputmode="numeric" pattern="[0-9]{1,8}" maxlength="8" value="159" required autocomplete="off"><button type="submit">Find</button></div></form><div class="pi-digits" aria-label="First 100 decimal digits of pi"><span class="pi-prefix">3.</span><span id="pi-digits">1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679</span></div><p class="demo-result" id="pi-result" role="status">Search the digits to discover a match.</p><small class="sample-note">Positions count from the first digit after the decimal point.</small></div></div>
+                    </article></section>
     </main><footer class="site-footer"><div class="wrap"><p>© 2026 Seungyun Lim · Built with curiosity.</p><nav aria-label="Footer navigation"><a href="../about.html">About</a><a href="https://github.com/mape-yt" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#main-content">Back to top</a></nav></div></footer>
 
 
 <script src="../js/site.js?v=20261118" defer></script>
+<script src="../js/projects-studio.js?v=2" defer></script>
 </body>
 
 </html>

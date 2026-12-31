@@ -75,8 +75,13 @@
     const form=dialog.querySelector('form');
     form.querySelector('p').textContent=key.startsWith('shared|')?'Shared across the site wherever this label appears.':'Updates matching text on this page.';
     const field=form.querySelector('textarea');
-    field.value=draft[key]??source;
-    form.querySelector('.reset').onclick=()=>{field.value=source; field.focus();};
+    const startingText=draft[key]??source;
+    field.value=startingText;
+    form.querySelector('.reset').onclick=()=>{
+      field.value=startingText;
+      field.setCustomValidity('');
+      field.focus();
+    };
     field.oninput=()=>field.setCustomValidity('');
     form.onsubmit=e=>{
       e.preventDefault();

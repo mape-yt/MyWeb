@@ -141,3 +141,13 @@ body:has(.finder[open]) { overflow:hidden; }
   .projects-page .hero-copy h1 { font-size:7.5vw; }
 }
 @media(max-width:380px) { .home-page .shape-button { font-size:.74rem; padding:6px 4px; } }
+
+/* Keep the live app and its write-up together on every screen. */
+.build-links { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.build-links .launch { gap:10px; }
+.build-links .launch span { font-size:1.2em; line-height:1; }
+.platform-link { color:#194fb0; text-decoration:underline; text-underline-offset:4px; }
+.projects-page .project-panel { scroll-margin-top:108px; }
+@media(max-width:520px) {
+  .build-links .action { width:100%; justify-content:center; white-space:normal; }
+}

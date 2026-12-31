@@ -155,6 +155,7 @@
     ['About me','about.html','Story'],
     ['Projects','projects.html','Portfolio'],
     ['MaplePath','projects/maplepath.html','Case study'],
+    ['Open MaplePath','https://maplepath-3b6a.onrender.com/','Live app ↗'],
     ['FindInPI','projects/findinpi.html','π search'],
     ['Robot Tool Database','projects/robot-tool-database.html','Sample'],
     ['Computer Science','interests/computer-science.html','Sorting'],
@@ -162,7 +163,7 @@
     ['STEM & Mathematics','interests/stem-mathematics.html','Polar curves'],
     ['Sports & Competition','interests/sports.html','Basketball'],
     ['Music & Creativity','interests/music.html','Waveform'],
-    ['Email Seungyun','mailto:sylim.cs@gmail.com','Contact']
+    ["Let’s connect",'contact.html','Email']
   ];
   const trigger = document.createElement('button');
   trigger.className = 'find-page';
@@ -183,6 +184,10 @@
       if (!(name+' '+group+' '+url).toLowerCase().includes(input.value.trim().toLowerCase())) continue;
       const link = document.createElement('a');
       link.href = new URL(url,root);
+      if (link.origin !== root.origin) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
       link.textContent = name;
       const tag = document.createElement('small');
       tag.textContent = group;

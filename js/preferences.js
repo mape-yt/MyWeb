@@ -75,15 +75,13 @@
       save();
     };
     panel.onclick=event=>{ if(event.target===panel) panel.close(); };
-    const contact=document.querySelector('.contact-panel a[href^="mailto:"]');
+    const contact=document.querySelector('.contact-address');
     if (contact && navigator.clipboard) {
-      const group=document.createElement('div');
-      group.className='email-actions';
-      contact.replaceWith(group);
+      const group=contact.parentElement;
       const copy=document.createElement('button');
       copy.textContent='Copy email';
       copy.setAttribute('aria-live','polite');
-      group.append(contact,copy);
+      group.append(copy);
       copy.onclick=async()=>{
         try {
           await navigator.clipboard.writeText(contact.textContent.trim());

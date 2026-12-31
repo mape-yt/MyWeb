@@ -14,16 +14,26 @@
   };
   const selector = document.querySelector('.project-selector');
   if (selector) {
-  const projectButtons = [...selector.querySelectorAll('button')];
-  const panels = [...document.querySelectorAll('.project-panel')];
-  const selectProject = id => {
-    projectButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.project === id)));
-    panels.forEach(panel => { panel.hidden = panel.id !== id; });
-    animate(document.getElementById(id));
-  };
-  selector.hidden = false;
-  panels.forEach((panel, index) => { panel.hidden = index !== 0; });
-  projectButtons.forEach(button => button.addEventListener('click', () => selectProject(button.dataset.project)));
+    const buttons = [...selector.querySelectorAll('button')];
+    const panels = [...document.querySelectorAll('.project-panel')];
+    function selectProject(id) {
+      const current = panels.find(panel => panel.id === id) || panels[0];
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.project === current.id)));
+      panels.forEach(panel => { panel.hidden = panel !== current; });
+      animate(current);
+    }
+    selector.hidden = false;
+    const restore = () => selectProject(location.hash.slice(1));
+    restore();
+    window.addEventListener('hashchange', restore);
+    buttons.forEach(button => {
+      button.setAttribute('aria-controls', button.dataset.project);
+      button.addEventListener('click', () => {
+        const id = button.dataset.project;
+        selectProject(id);
+        history.replaceState(null, '', '#' + id);
+      });
+    });
   }
   const steps = [
     ['START WITH YOUR STORY', 'Build your profile.', 'Bring your background and goals together in one place.'],

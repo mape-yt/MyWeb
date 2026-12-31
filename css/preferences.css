@@ -69,7 +69,13 @@ html[data-effects=off] { scroll-behavior:auto; }
 html:is([data-interaction=quiet],[data-effects=off]) body .interest-row:hover::after { transform:none; }
 html:is([data-interaction=quiet],[data-effects=off]) body .interest-row:hover { padding-left:0; }
 html[data-interaction=quiet] :is(.work-card,.lab-interest-card)::before { opacity:0!important; }
-html[data-type=mono] main :is(h1,h2,h3),html[data-scale=large] main :is(h1,h2,h3) { overflow-wrap:anywhere; }
+/* Keep edited copy inside its column, including long names and URLs. */
+body, button { overflow-wrap:anywhere; }
+.site-nav .brand-mark { flex:none; width:auto; min-width:36px; max-width:6em; height:auto; min-height:36px; }
+.site-nav .site-links { min-width:0; }
+@media(max-width:700px) {
+  .site-nav .site-links { top:100%; max-height:75dvh; overflow-y:auto; }
+}
 html[data-type=mono] body main h1 { font-size:clamp(2rem,5.2vw,5.5rem); }
 @media(min-width:701px) and (max-width:1040px) {
   body .site-nav .site-links { gap:12px; }

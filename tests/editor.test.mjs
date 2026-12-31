@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {createEditor} from '../editor.mjs';
 
+test('editor rejects passwords shorter than 10 characters',()=>{
+  assert.throws(()=>createEditor({password:'x'.repeat(9),token:'test'}), /EDITOR_PASSWORD/);
+});
+
 test('only an authenticated session can update the fixed content file',async t=>{
-  const password=randomBytes(24).toString('hex');
+  const password=randomBytes(5).toString('hex');
   let written;
   const fake=async (url,options)=>{
     assert.equal(url.split('?')[0],'https://api.github.com/repos/mape-yt/MyWeb/contents/content.json');

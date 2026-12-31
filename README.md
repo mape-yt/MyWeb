@@ -39,7 +39,7 @@ The public portfolio stays on GitHub Pages. A separate Node service on Render se
 ### One-time setup
 
 1. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) for **Only select repositories → MyWeb**, with **Repository permissions → Contents → Read and write**. Leave other optional permissions off. Set an expiration and replace the token in Render before it expires.
-2. [Deploy the editor on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fmape-yt%2FMyWeb). Choose a new service, separate from MaplePath. The blueprint asks for two private environment variables. Enter a unique password of at least 14 characters in `EDITOR_PASSWORD` and the token in `MYWEB_TOKEN`. Never paste these into chat, HTML, or Git.
+2. [Deploy the editor on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fmape-yt%2FMyWeb). Choose a new service, separate from MaplePath. The blueprint asks for two private environment variables. Enter a unique password of at least 10 characters in `EDITOR_PASSWORD` and the token in `MYWEB_TOKEN`. Never paste these into chat, HTML, or Git.
 3. Open the service’s HTTPS URL from your Render dashboard. Sign in, choose **Connect site**, then **Publish**. This first commit adds the link to your public site's **Display settings → Dev mode** after GitHub Pages deploys. Bookmark the Render URL too.
 4. If you retire the editor, remove the `editor` field from `content.json` before releasing the Render hostname. Revoke the token when no longer needed.
 

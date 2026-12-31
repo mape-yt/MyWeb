@@ -10,7 +10,8 @@ const types = {html:'text/html',css:'text/css',js:'text/javascript',svg:'image/s
 const limit = 480000;
 
 export function createEditor({origin, password, token, request = fetch}) {
-  if (!password || password.length < 14 || !token) throw Error('Set EDITOR_PASSWORD (14+ characters) and MYWEB_TOKEN in Render.');
+  if (!password || password.length < 10) throw Error('Set EDITOR_PASSWORD (10+ characters) in Render.');
+  if (!token) throw Error('Set MYWEB_TOKEN in Render.');
   const secure = origin.startsWith('https://');
   const host = new URL(origin).host;
   if (!secure && new URL(origin).hostname !== '127.0.0.1') throw Error('HTTPS required');

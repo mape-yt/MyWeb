@@ -5,8 +5,7 @@
   if (!page || !canvas) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const toggle = document.querySelector('.motion-toggle');
-  let motion = !reduced.matches;
+  let motion = window.preferences?.motion ?? !reduced.matches;
   let observer;
   let frame = 0;
   let inView = true;
@@ -25,35 +24,47 @@
   const sculpture = stage.closest('.sculpture');
   const caption = document.querySelector('#sculpture-description');
   const descriptions = {
-    knot: 'A single continuous curve, woven through three dimensions.',
-    sphere: 'A world of possibilities. Built from connected points.',
-    orbit: 'Different paths. One shared direction.',
-    wave: 'Small experiments. A ripple of new ideas.'
+    knot: 'A continuous curve loops twice and twists three times to form a trefoil.',
+    sphere: 'The golden angle spreads points evenly over a sphere.',
+    orbit: 'Two angles wrap a circle around a ring to form a torus.',
+    wave: 'Sine and cosine turn a flat grid into a moving ripple.'
   };
   const golden = Math.PI * (3 - Math.sqrt(5));
-  function coordinates(index, count, type) {
-    const t = index / count;
-    if (type === 'knot') {
-      const a = t * Math.PI * 2;
-      const r = .68 + .27 * Math.cos(3 * a);
-      return [r * Math.cos(2 * a), r * Math.sin(2 * a), .42 * Math.sin(3 * a)];
-    }
-    if (type === 'orbit') {
-      const u = t * Math.PI * 2;
+  // The demo and its source viewer share the same functions.
+  const shapes = {
+    sphere(index, count) {
+      const y = 1 - 2 * index / (count - 1);
+      const r = Math.sqrt(1 - y * y);
+      const angle = golden * index;
+      return [Math.cos(angle) * r, y, Math.sin(angle) * r];
+    },
+    orbit(index, count) {
+      const u = index / count * Math.PI * 2;
       const v = index * golden;
       const ring = .69 + .24 * Math.cos(v);
       return [ring * Math.cos(u), .24 * Math.sin(v), ring * Math.sin(u)];
-    }
-    if (type === 'wave') {
+    },
+    wave(index, count, elapsed) {
       const side = Math.ceil(Math.sqrt(count));
       const x = (index % side) / (side - 1) * 2 - 1;
       const z = Math.floor(index / side) / (side - 1) * 2 - 1;
-      return [x * .85, Math.sin(x * 3 + elapsed) * Math.cos(z * 2 + elapsed * .5) * .26, z * .85];
+      const y = Math.sin(x * 3 + elapsed) * Math.cos(z * 2 + elapsed * .5);
+      return [x * .85, y * .26, z * .85];
+    },
+    knot(index, count) {
+      const a = index / count * Math.PI * 2;
+      const r = .68 + .27 * Math.cos(3 * a);
+      return [r * Math.cos(2 * a), r * Math.sin(2 * a), .42 * Math.sin(3 * a)];
     }
-    const y = 1 - (index / (count - 1)) * 2;
-    const r = Math.sqrt(1 - y * y);
-    return [Math.cos(golden * index) * r, y, Math.sin(golden * index) * r];
+  };
+  const source = document.querySelector('#shape-source');
+  function showSource() {
+    if (!source) return;
+    const intro = ['sphere', 'orbit'].includes(shape)
+      ? 'const golden = Math.PI * (3 - Math.sqrt(5));\n\n' : '';
+    source.textContent = intro + 'function ' + shapes[shape].toString().replace(/^    /gm, '');
   }
+  showSource();
   function resize() {
     const bounds = stage.getBoundingClientRect();
     width = bounds.width; height = bounds.height;
@@ -61,7 +72,7 @@
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const count = width < 400 ? 112 : 192;
-    points = Array.from({length: count}, (_, i) => coordinates(i, count, shape));
+    points = Array.from({length: count}, (_, i) => shapes[shape](i, count, elapsed));
     draw(0);
   }
   function draw(dt) {
@@ -74,7 +85,7 @@
     const scale = Math.min(width, height) * .33;
     const blend = motion ? Math.min(dt * .004, 1) : 1;
     const projected = points.map((point, i) => {
-      const target = coordinates(i, points.length, shape);
+      const target = shapes[shape](i, points.length, elapsed);
       for (let axis = 0; axis < 3; axis++) point[axis] += (target[axis] - point[axis]) * blend;
       const x = point[0] * Math.cos(yaw) + point[2] * Math.sin(yaw);
       const z = -point[0] * Math.sin(yaw) + point[2] * Math.cos(yaw);
@@ -123,24 +134,24 @@
   function setMotion(enabled) {
     motion = enabled;
     page.dataset.motion = enabled ? 'on' : 'off';
-    toggle.querySelector('span').textContent = enabled ? 'Pause effects' : 'Enable effects';
-    toggle.setAttribute('aria-pressed', String(!enabled));
     if (!enabled) document.querySelectorAll('.awaiting-reveal').forEach(el => el.classList.remove('awaiting-reveal'));
     syncAnimation();
   }
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => setMotion(!motion));
-  reduced.addEventListener('change', () => setMotion(!reduced.matches));
+  document.addEventListener('preferenceschange', () => {
+    targetX = targetY = pointerX = pointerY = 0;
+    setMotion(window.preferences.motion);
+  });
   document.querySelectorAll('.shape-button').forEach(button => {
     button.addEventListener('click', () => {
       shape = button.dataset.shape;
       document.querySelectorAll('.shape-button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       caption.textContent = descriptions[shape];
+      showSource();
       if (!motion) draw(0);
     });
   });
   stage.addEventListener('pointermove', event => {
-    if (!motion || !finePointer.matches) return;
+    if (!motion || !finePointer.matches || window.preferences?.quiet) return;
     const bounds = stage.getBoundingClientRect();
     targetX = (event.clientX - bounds.left) / bounds.width - .5;
     targetY = (event.clientY - bounds.top) / bounds.height - .5;
@@ -173,7 +184,7 @@
   updateProgress();
   document.querySelectorAll('.work-card').forEach(card => {
     card.addEventListener('pointermove', event => {
-      if (!motion || !finePointer.matches) return;
+      if (!motion || !finePointer.matches || window.preferences?.quiet) return;
       const rect = card.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;

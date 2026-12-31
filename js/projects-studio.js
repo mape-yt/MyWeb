@@ -1,26 +1,13 @@
 (() => {
   'use strict';
   const page = document.body;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const motion = document.querySelector('.motion-toggle');
-  let paused = reduced.matches;
   let activeAnimation;
-  const syncMotion = () => {
-    page.classList.toggle('effects-paused', paused || reduced.matches);
-    motion.setAttribute('aria-pressed', String(paused || reduced.matches));
-    motion.hidden = reduced.matches;
-    motion.textContent = paused ? 'Resume effects' : 'Pause effects';
-    if (paused || reduced.matches) activeAnimation?.cancel();
-  };
-  if (motion) {
-  motion.addEventListener('click', () => { paused = !paused; syncMotion(); });
-  reduced.addEventListener('change', () => { paused = reduced.matches; syncMotion(); });
-  syncMotion();
-  }
-  document.addEventListener('visibilitychange', () => page.classList.toggle('page-backgrounded', document.hidden));
+  document.addEventListener('preferenceschange', () => {
+    if (!window.preferences.motion) activeAnimation?.cancel();
+  });
   const animate = element => {
     activeAnimation?.cancel();
-    if (!paused && !reduced.matches && element.animate) activeAnimation = element.animate(
+    if (window.preferences.motion && element.animate) activeAnimation = element.animate(
       [{ opacity: .3, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
       { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' }
     );

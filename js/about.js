@@ -4,8 +4,7 @@
   if (!page) return;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const motionButton = document.querySelector('.lab-motion');
-  let motion = !preference.matches;
+  let motion = window.preferences?.motion ?? !preference.matches;
   const transitions = new Map();
   // Replace an in-flight transition immediately, so rapid selections never show stale text.
   function revealSelection(element) {
@@ -22,16 +21,14 @@
   function setMotion(enabled) {
     motion = enabled;
     page.dataset.motion = enabled ? 'on' : 'off';
-    motionButton.textContent = enabled ? 'Pause effects' : 'Enable effects';
-    motionButton.setAttribute('aria-pressed', String(!enabled));
     if (!enabled) {
       transitions.forEach(animation => animation.cancel());
       transitions.clear();
     }
   }
-  motionButton.hidden = false;
-  motionButton.addEventListener('click', () => setMotion(!motion));
-  preference.addEventListener('change', () => setMotion(!preference.matches));
+  document.addEventListener('preferenceschange', () => {
+    setMotion(window.preferences.motion);
+  });
   setMotion(motion);
 
   const roles = {
@@ -133,7 +130,7 @@
   });
   document.querySelectorAll('.lab-interest-card').forEach(card => {
     card.addEventListener('pointermove', event => {
-      if (!motion || !pointer.matches) return;
+      if (!motion || !pointer.matches || window.preferences.quiet) return;
       const bounds = card.getBoundingClientRect();
       card.style.setProperty('--light-x', `${event.clientX - bounds.left}px`);
       card.style.setProperty('--light-y', `${event.clientY - bounds.top}px`);

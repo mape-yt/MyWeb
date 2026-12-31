@@ -17,13 +17,12 @@ function environment({ reduced = false, canvasSupported = true } = {}) {
     };
   }
   const page = element(), stage = element(), sculpture = element(), caption = element();
-  const toggle = element(), label = element(), progress = element();
-  toggle.querySelector = () => label;
+  const progress = element();
   stage.closest = () => sculpture;
   const context = new Proxy({}, { get: (_, key) => key === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {} });
   const canvas = { parentElement: stage, getContext: () => canvasSupported ? context : null };
   const buttons = ['sphere', 'orbit', 'wave', 'knot'].map(shape => Object.assign(element(), { dataset: { shape } }));
-  const elements = { '.home-page': page, '#sculpture-canvas': canvas, '.motion-toggle': toggle, '#sculpture-description': caption, '.reading-progress': progress };
+  const elements = { '.home-page': page, '#sculpture-canvas': canvas, '#sculpture-description': caption, '.reading-progress': progress };
   const document = { ...element(), hidden: false, documentElement: { scrollHeight: 3000 },
     querySelector: selector => elements[selector],
     querySelectorAll: selector => selector === '.shape-button' ? buttons : [] };
@@ -41,7 +40,7 @@ function environment({ reduced = false, canvasSupported = true } = {}) {
   scope.window.IntersectionObserver = scope.IntersectionObserver;
   scope.window.ResizeObserver = scope.ResizeObserver;
   vm.runInNewContext(readFileSync(resolve(__dirname, '../js/home.js'), 'utf8'), scope);
-  return { page, canvas, toggle, buttons, caption, document, preference, frames, observers };
+  return { settings: scope.window, page, canvas, buttons, caption, document, preference, frames, observers };
 }
 
 test('reduced motion starts static, with usable shape controls and capped pixel density', () => {
@@ -72,12 +71,14 @@ test('animation stops off-screen and in background tabs, and resumes with one lo
   app.document.listeners.visibilitychange();
   app.document.listeners.visibilitychange();
   assert.equal(app.frames.size, 1);
-  app.toggle.listeners.click();
+  app.settings.preferences = { motion: false };
+  app.document.listeners.preferenceschange();
   assert.equal(app.frames.size, 0);
-  app.toggle.listeners.click();
+  app.settings.preferences.motion = true;
+  app.document.listeners.preferenceschange();
   assert.equal(app.frames.size, 1);
-  app.preference.matches = true;
-  app.preference.change();
+  app.settings.preferences.motion = false;
+  app.document.listeners.preferenceschange();
   assert.equal(app.frames.size, 0);
 });
 

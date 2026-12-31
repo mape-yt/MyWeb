@@ -1,6 +1,5 @@
 (() => {
   const $ = selector => document.querySelector(selector);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const art = $('.experiment');
   const ink = '#b2ceff', mint = '#74efd2', blue = '#568bff';
   const path = (d, stroke = ink, width = 2, opacity = 1, fill = 'none') =>
@@ -135,11 +134,11 @@
     addEventListener('scroll',update,{passive:true});
     update();
   }
-  if (!reduced.matches && 'IntersectionObserver' in window) {
+  if (window.preferences.motion && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries=>{
       for(const entry of entries) if(entry.isIntersecting) {
         observer.unobserve(entry.target);
-        if (!reduced.matches && !$('.effects-paused, [data-motion="off"]'))
+        if (window.preferences.motion && !$('.effects-paused, [data-motion="off"]'))
           entry.target.animate?.([{opacity:.4,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:430,easing:'ease-out'});
       }
     });
@@ -163,7 +162,7 @@
     ['STEM & Mathematics','interests/stem-mathematics.html','Polar curves'],
     ['Sports & Competition','interests/sports.html','Basketball'],
     ['Music & Creativity','interests/music.html','Waveform'],
-    ['Get in touch','index.html#contact','Contact']
+    ['Email Seungyun','mailto:sylim.cs@gmail.com','Contact']
   ];
   const trigger = document.createElement('button');
   trigger.className = 'find-page';
@@ -204,6 +203,7 @@
     if (event.target===dialog || event.target.closest('button,a')) dialog.close();
   };
   document.addEventListener('keydown',event => {
+    if (document.querySelector('.preferences[open]')) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='k') {
       event.preventDefault();
       if(dialog.open) dialog.close();

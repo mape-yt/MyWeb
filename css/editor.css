@@ -1,0 +1,35 @@
+.dev-ui {
+  --paper:#101e33;
+  background:var(--paper);
+  color:#eef5ff;
+  border:1px solid #496083;
+  border-radius:16px;
+  box-shadow:0 15px 60px #0006;
+  padding:20px;
+  font:16px/1.5 system-ui,sans-serif;
+  text-align:left;
+}
+dialog.dev-ui { margin:auto; width:min(540px,94vw); max-height:90dvh; overflow:auto; }
+.dev-ui::backdrop { background:#020918bd; backdrop-filter:blur(5px); }
+.dev-ui h2 { font:600 1.4rem/1.3 system-ui; color:white; margin:0 0 14px; }
+.dev-ui :is(input,textarea,button) { font:inherit; border:1px solid #496083; color:#edf5ff; background:#1c304d; border-radius:9px; padding:9px 12px; }
+.dev-ui :is(input,textarea) { display:block; background:#081526; width:100%; margin:10px 0; resize:vertical; }
+.dev-ui button { cursor:pointer; font-size:14px; }
+.dev-ui button:hover { border-color:#afccff; }
+.dev-ui button:disabled { opacity:.55; cursor:default; }
+.dev-ui .primary { background:#afe4db; color:#092231; }
+.dev-ui p { color:#bfd0e9; margin:8px 0; font-size:.9rem; overflow-wrap:anywhere; }
+.dev-ui .row,.dev-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.dev-ui .row { margin-top:16px; }
+.dev-bar { position:fixed; z-index:10000; bottom:12px; left:50%; transform:translateX(-50%); width:max-content; max-width:96vw; padding:10px; }
+.dev-bar strong { padding:0 6px; font-size:14px; }
+.dev-bar [role=status] { flex-basis:100%; text-align:center; margin:0; }
+.dev-bar [role=status]:empty { display:none; }
+.dev-ui .results { overflow:auto; max-height:48dvh; display:grid; gap:7px; }
+.dev-ui .results button { text-align:left; overflow-wrap:anywhere; }
+.dev-ui .results del,.dev-ui .results ins { display:block; }
+.dev-ui .results ins { color:#9de6cc; text-decoration:none; }
+body:has(.dev-bar) { padding-bottom:160px; }
+body:has(.dev-ui[open]) { overflow:hidden; }
+.dev-target { outline:2px dashed #6adbc1!important; outline-offset:4px; cursor:text!important; }
+@media(max-width:540px) { .dev-bar { justify-content:center; gap:5px; } .dev-bar button { padding:8px; } }

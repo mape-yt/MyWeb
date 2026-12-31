@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: myweb-editor
+    runtime: node
+    plan: free
+    buildCommand: node --check editor.mjs
+    startCommand: node editor.mjs
+    healthCheckPath: /health
+    buildFilter:
+      ignoredPaths:
+        - content.json
+    envVars:
+      - key: EDITOR_PASSWORD
+        sync: false
+      - key: MYWEB_TOKEN
+        sync: false

@@ -25,7 +25,7 @@ test('only an authenticated session can update the fixed content file',async t=>
   const request=async (route,body,cookie='',source=origin)=>{
     const {request:send}=await import('node:http');
     return new Promise((resolve,reject)=>{
-      const req=send({hostname:'127.0.0.1',port:server.address().port,path:'/api/'+route,
+      const req=send({hostname:'127.0.0.1',port:server.address().port,path:route==='health'?'/health':'/api/'+route,
         method:body?'POST':'GET',headers:{host:'test.onrender.com',origin:source,cookie,'content-type':'application/json'}},res=>{
         res.resume();
         resolve(res);
@@ -34,7 +34,13 @@ test('only an authenticated session can update the fixed content file',async t=>
       req.end(body?JSON.stringify(body):undefined);
     });
   };
-  assert.equal((await request('content')).statusCode,401);
+  const health=await request('health');
+  assert.equal(health.statusCode,200);
+  assert.equal(health.headers['access-control-allow-origin'],'https://mape-yt.github.io');
+  assert.equal(health.headers['set-cookie'],undefined);
+  const privateContent=await request('content');
+  assert.equal(privateContent.statusCode,401);
+  assert.equal(privateContent.headers['access-control-allow-origin'],undefined);
   assert.equal((await request('publish',{})).statusCode,401);
   assert.equal((await request('login',{password:'incorrect'})).statusCode,401);
   const login=await request('login',{password});

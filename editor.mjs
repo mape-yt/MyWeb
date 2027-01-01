@@ -39,7 +39,11 @@ export function createEditor({origin, password, token, request = fetch}) {
     };
     try {
       const path = req.url.split('?')[0];
-      if (path==='/health') return reply(200);
+      if (path==='/health') {
+        // Only the public readiness check is readable from the portfolio.
+        res.setHeader('Access-Control-Allow-Origin','https://mape-yt.github.io');
+        return reply(200,{ready:true});
+      }
       if (req.headers.host!==host) return reply(403);
       const id = (req.headers.cookie || '').split('; ').find(c=>c.startsWith(cookie+'='))?.split('=')[1];
       const now = Date.now();

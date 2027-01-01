@@ -59,12 +59,52 @@
       observe();
     }
     if(!/^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(data.editor)) return;
+    const editorUrl=data.editor+'/'+page;
+    const preference='myweb.warmEditor.v1';
+    const warm=async()=>fetch(data.editor+'/health',{
+      credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+      signal:AbortSignal.timeout(75000)
+    }).then(async response=>response.ok && (await response.json()).ready===true);
+    if(new URLSearchParams(location.search).has('dev')) {
+      try { localStorage.setItem(preference,'yes'); } catch {}
+      const panel=document.createElement('dialog');
+      panel.className='preferences';
+      panel.setAttribute('aria-label','Dev mode');
+      panel.innerHTML='<form method="dialog"><h2>Dev mode</h2><p role="status">Connecting to the editor… This can take a minute after inactivity.</p><footer><button>Cancel</button><a>Open directly ↗</a></footer></form>';
+      panel.querySelector('a').href=editorUrl;
+      panel.querySelector('a').style.color='var(--accent)';
+      panel.onclose=()=>{ location.replace(location.pathname); };
+      document.body.append(panel);
+      panel.showModal();
+      (async()=>{
+        for(let attempt=0;attempt<3 && panel.open;attempt++) {
+          try {
+            if(await warm()) {
+              if(panel.open) location.replace(editorUrl);
+              return;
+            }
+          } catch(error) { if(error.name==='TimeoutError') break; }
+          if(attempt<2) await new Promise(resolve=>setTimeout(resolve,5000));
+        }
+        panel.querySelector('p').textContent='The editor is taking longer than expected. Open it directly or try again later.';
+      })();
+      return;
+    }
+    // Only browsers that previously opened Dev mode prestart the service.
+    try {
+      const last=Number(sessionStorage.getItem(preference));
+      if(localStorage.getItem(preference)==='yes' && document.visibilityState==='visible' && Date.now()-last>600000) {
+        warm().then(ready=>{
+          if(ready) sessionStorage.setItem(preference,String(Date.now()));
+        }).catch(()=>{});
+      }
+    } catch {}
     const addLink=()=>{
       const form=document.querySelector('.preferences form');
       if(!form) return;
       const link=document.createElement('a');
       link.dataset.devLink='';
-      link.href=data.editor+'/'+page;
+      link.href='?dev';
       link.rel='noopener noreferrer';
       link.target='_blank';
       link.textContent='Dev mode ↗';
